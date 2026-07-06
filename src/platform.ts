@@ -99,6 +99,8 @@ export class LitterRobotPlatform implements DynamicPlatformPlugin {
         this.log.debug('Discovered device:', device.name, device.serial);
         this.litterRobots.push(new LitterRobot(account, device, this, this.log, this.config));
       }
+    }).catch((error) => {
+      this.log.error('Failed to discover devices:', error.message ?? error);
     });
   }
 
@@ -126,6 +128,11 @@ export class LitterRobotPlatform implements DynamicPlatformPlugin {
         }
       });
 
+      setTimeout(() => {
+        this.pollForUpdates(account, interval);
+      }, interval);
+    }).catch((error) => {
+      this.log.error('Failed to poll for updates:', error.message ?? error);
       setTimeout(() => {
         this.pollForUpdates(account, interval);
       }, interval);

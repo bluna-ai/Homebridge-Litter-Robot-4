@@ -71,6 +71,8 @@ export class GlobeLightAccessory {
 
     this.account.sendCommand(command).then((response) => {
       this.platform.log.debug('Toggle Globle Light Cmd Resonse -> ', response.data);
+    }).catch((error) => {
+      this.platform.log.error('Failed to toggle Globe Light:', error.message ?? error);
     });
     this.state.On = value as boolean;
     return value;
